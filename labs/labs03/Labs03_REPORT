@@ -1,0 +1,13 @@
+# Lab 03: Answers
+
+## Task 1: How many images per class do you have, and is the dataset balanced?
+
+Augmentation (random crops and flips) is applied only to training data. Validation images are resized and cropped the same way every time. For the airplane class there are a total of 400 images, starting from 0 to 399. For bird there are 300 images, starting from 0 to 299, and lastly, ship has a total of 300 images as well. From observation, the dataset is somewhat imbalanced, but with how close the counts are, we could say that it is balanced.
+
+## Task 2: What do the curves, the training times, and the macro F1 scores tell you? Why does the pretrained model need fewer epochs?
+
+From the curves, transfer learning has a much higher validation accuracy (about 0.87 compared to about 0.55) and a much lower validation loss (about 0.3 to 0.4 compared to about 0.8 or higher) than training from scratch. Transfer learning is already good from the first epoch, while scratch is still improving and unstable at epoch 8. The macro F1 scores agree: 0.866 for transfer learning and 0.580 for scratch, so transfer learning performs far better across all three classes. A pretrained model needs fewer epochs because it was already trained on a large dataset and learned general features such as edges, textures, and shapes, so it only has to adapt to the new classes. A model from scratch has to learn all of these features from the small dataset, which takes many more epochs and still gives worse results.
+
+## Task 3: Propose a specific likely cause for one misclassified image. How could you check it?
+
+For the fifth image, for example, it appears to be blurred, but it clearly shows the shape of an old model plane. On why it was labeled a ship, if we look at it manually, it is because the background almost looks like the sea, and if we look at it from far away, it somehow looks like a cargo ship. To check, we would probably try cropping it or adjusting the color of the image to see if it would produce the same results as before.
