@@ -52,9 +52,8 @@ We add one entry after every lab (Labs 01 to 10) using the template from the Lab
 
 ---
 
-## Lab 01: Paradigm scan (Week 1)
+## Lab 01:
 
-Four raw ideas from the paradigm tour. Breadth over polish.
 
 ### 1. Calamba TransitPredict: travel time prediction and multimodal route recommendation
 
