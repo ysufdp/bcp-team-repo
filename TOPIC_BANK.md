@@ -2,14 +2,53 @@
 
 We add one entry after every lab (Labs 01 to 10) using the template from the Laboratory Module. Scores are team averages from 1 to 5. **Interest** is how much we want to spend a thesis term on the idea. **Feasibility** covers data access, compute, skills, and time (5 = easy).
 
-## Shortlist
+## Ranked Shortlist (Top 3 for Submission)
 
-| Idea | Paradigm | Lab | Interest | Feasibility | Status |
-| --- | --- | --- | --- | --- | --- |
-| Calamba TransitPredict: travel time prediction and multimodal route recommendation | Classical machine learning, graph routing | 01 | 5 | 4 | Shortlisted (Week 1) |
-| Calamba AdaptiveSignal: vision-based adaptive traffic signal control | Computer vision (YOLO), simulation | 01 | 5 | 3 | Shortlisted (Week 1) |
-| Calamba WasteRoute: municipal waste collection scheduling with ML forecasting | Classical machine learning, greedy optimization | 01 | 4 | 4 | Shortlisted (Week 1) |
-| SentimTrade: stock trading signals enhanced with news sentiment | NLP (FinBERT), time-series ML | 01 | 5 | 4 | Shortlisted (Week 1) |
+| Rank | Idea | Paradigm | Lab | Interest | Feasibility | Total | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **1** | Calamba AdaptiveSignal: vision-based adaptive traffic signal control | Computer vision (YOLO), simulation | 01 | 5 | 3 | 8 | Ranked #1 (First Choice) |
+| **2** | Calamba TransitPredict: travel time prediction and multimodal route recommendation | Classical machine learning, graph routing | 01 | 5 | 4 | 9 | Ranked #2 |
+| **3** | Calamba WasteRoute: municipal waste collection scheduling with ML forecasting | Classical machine learning, greedy optimization | 01 | 4 | 4 | 8 | Ranked #3 |
+
+---
+
+## Ranked Entries
+
+### Rank 1: Calamba AdaptiveSignal: vision-based adaptive traffic signal control
+
+- **Paradigm:** Computer vision (YOLO), simulation
+- **Source Lab:** Lab 01 (Week 1)
+- **Idea:** A YOLO-based vehicle detection and virtual stop-line queue-counting system that dynamically adjusts traffic light green times in simulation, paired with a hardware LED prototype.
+- **Problem it addresses:** Fixed-time traffic signals at mixed-traffic intersections in Calamba cause unnecessary delays and long queues when traffic volume fluctuates across peak, off-peak, night, and rainy periods.
+- **Closest existing work:** Real-time object detection using YOLO variants combined with threshold-based actuated signal controllers evaluated in SUMO (Simulation of Urban MObility).
+- **Data needed:** Annotated intersection video frames from a Calamba intersection covering peak, off-peak, night, and rainy conditions.
+- **Compute needed:** Colab GPU for fine-tuning YOLO models; laptop for SUMO traffic simulation; Arduino or ESP32 with LEDs for the logic prototype.
+- **Biggest risk:** Reduced vehicle detection accuracy during heavy rain or low-light night conditions, and securing clear intersection footage.
+- **Team interest:** 5/5 · **Feasibility:** 3/5
+
+### Rank 2: Calamba TransitPredict: travel time prediction and multimodal route recommendation
+
+- **Paradigm:** Classical machine learning, graph routing
+- **Source Lab:** Lab 01 (Week 1)
+- **Idea:** A predictive routing system that estimates travel times across Calamba corridors using Gradient Boosting and recommends multimodal routes ranked by time, fare, and transfers.
+- **Problem it addresses:** Commuters in Calamba face unpredictable travel times during peak hours and rainy weather, with no unified tool balancing travel speed, fare cost, and jeepney/tricycle transfers.
+- **Closest existing work:** Classical ML travel-time forecasting (LightGBM, Random Forest) paired with shortest-path graph algorithms (Dijkstra / A*) and System Usability Scale (SUS) commuter evaluation.
+- **Data needed:** Crowdsourced GPS trip logs and open road/transit data for selected Calamba corridors, labeled by peak, off-peak, and rainy conditions.
+- **Compute needed:** Laptop (Python, scikit-learn / LightGBM) for model training and routing simulation.
+- **Biggest risk:** Collecting enough representative crowdsourced GPS trajectories across varied weather and peak conditions.
+- **Team interest:** 5/5 · **Feasibility:** 4/5
+
+### Rank 3: Calamba WasteRoute: municipal waste collection scheduling with ML forecasting
+
+- **Paradigm:** Classical machine learning, greedy optimization
+- **Source Lab:** Lab 01 (Week 1)
+- **Idea:** A software tool that predicts district-level waste generation using supervised regression (Random Forest / Gradient Boosting) and generates capacity-aware truck pickup schedules via a greedy allocation algorithm.
+- **Problem it addresses:** Static, fixed-interval waste collection schedules fail to adapt to demand spikes, leaving high-demand zones in Calamba with uncollected or overflowing waste.
+- **Closest existing work:** Demand-driven vehicle routing and greedy resource allocation paired with tabular regression models evaluated against fixed-interval baselines.
+- **Data needed:** Historical district waste volume records, temporal calendars, weather data, and fleet capacity/zone parameters.
+- **Compute needed:** Laptop (Python, scikit-learn) for forecasting, greedy scheduling simulation, and an interactive web/desktop dashboard.
+- **Biggest risk:** Obtaining granular historical waste volume records per district from local municipal offices.
+- **Team interest:** 4/5 · **Feasibility:** 4/5
 
 ---
 
